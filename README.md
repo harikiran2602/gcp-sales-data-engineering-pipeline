@@ -105,3 +105,27 @@ gcp-sales-data-engineering-pipeline/
 ## Disclaimer
 
 This is a learning and portfolio project. Cloud resources, permissions, and configuration must be set up in the user's own GCP environment before deployment.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A["Daily Sales CSV Files"] --> B["Google Cloud Storage"]
+    B --> C["Airflow GCS Sensor"]
+    C --> D["Python Data Validation"]
+    D --> E["BigQuery Staging Table"]
+    E --> F["Staging Data Quality Check"]
+    F --> G["Deduplication and MERGE"]
+    G --> H["BigQuery Final Table"]
+    H --> I["Final Data Quality Verification"]
+```
+
+## Pipeline Workflow
+
+1. Sales CSV files arrive in Google Cloud Storage.
+2. Airflow waits for the expected daily file.
+3. Python validates the CSV structure and data.
+4. Validated records are loaded into BigQuery staging.
+5. Staging data quality checks are performed.
+6. Deduplication and MERGE update the final table.
+7. Final data quality verification confirms the result.
