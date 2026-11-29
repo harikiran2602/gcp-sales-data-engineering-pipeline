@@ -1,0 +1,3 @@
+order_id,customer_name,product,quantity,price,order_date
+1007,Arjun,Tablet,1,25000,2026-11-29
+1008,Meera,Webcam,2,3500,2026-11-29
