@@ -130,19 +130,24 @@ flowchart TD
 6. Deduplication and MERGE update the final table.
 7. Final data quality verification confirms the result.
 
+
 ## Pipeline Execution Evidence
 
 ### 1. Airflow DAG Execution
+
 All six pipeline tasks completed successfully.
 
-![Airflow DAG Success](docs/airflow-success.png)
+![Airflow DAG Success](docs/airflow-success.png.png)
 
 ### 2. BigQuery Results
+
 Final sales table validation: 6 records and total sales of 113,600.
 
-![BigQuery Results](docs/bigquery-results.png)
+![BigQuery Results](docs/bigquery-results.png.png)
 
 ### 3. Data Quality Checks
+
 Validation results show no duplicate order IDs or invalid records.
 
-![Data Quality Checks](docs/data-quality-checks.png)
+![Data Quality Checks](docs/data-quality-checks.png.png)
+
